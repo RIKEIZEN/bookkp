@@ -1,0 +1,184 @@
+import SwiftUI
+
+struct BillListView: View {
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var selectedDate = Date()
+    @State private var bills: [Bill] = []
+    @State private var totalCount = 0
+    @State private var displayLimit = 10
+    @State private var billToDelete: Bill?
+    @State private var billToEdit: Bill?
+
+    private var year: Int  { Calendar.current.component(.year,  from: selectedDate) }
+    private var month: Int { Calendar.current.component(.month, from: selectedDate) }
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 0) {
+                monthSelector
+
+                if bills.isEmpty {
+                    Spacer()
+                    Text("本月暂无消费记录")
+                        .foregroundColor(.secondary)
+                    Spacer()
+                } else {
+                    List {
+                        ForEach(bills) { bill in
+                            BillRowView(bill: bill)
+                                .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                                    Button(role: .destructive) {
+                                        billToDelete = bill
+                                    } label: {
+                                        Label("删除", systemImage: "trash")
+                                    }
+                                    Button {
+                                        billToEdit = bill
+                                    } label: {
+                                        Label("修改", systemImage: "pencil")
+                                    }
+                                    .tint(.orange)
+                                }
+                        }
+
+                        if bills.count < totalCount {
+                            Button {
+                                displayLimit += 10
+                                loadBills()
+                            } label: {
+                                HStack {
+                                    Spacer()
+                                    Text("更多消费（还有 \(totalCount - bills.count) 条）")
+                                        .font(.subheadline)
+                                        .foregroundColor(.blue)
+                                    Spacer()
+                                }
+                                .padding(.vertical, 8)
+                            }
+                        }
+                    }
+                    .listStyle(.plain)
+                }
+            }
+            .navigationTitle("消费记录")
+            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarBackButtonHidden(true)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    Button {
+                        dismiss()
+                    } label: {
+                        HStack(spacing: 2) {
+                            Image(systemName: "chevron.left")
+                            Text("返回")
+                        }
+                    }
+                }
+            }
+        }
+        .onAppear { loadBills() }
+        .alert("确认删除？", isPresented: Binding(
+            get: { billToDelete != nil },
+            set: { if !$0 { billToDelete = nil } }
+        )) {
+            Button("删除", role: .destructive) {
+                if let bill = billToDelete {
+                    DatabaseManager.shared.deleteBill(id: bill.id)
+                    billToDelete = nil
+                    if displayLimit > 10 && bills.count - 1 <= displayLimit - 10 {
+                        displayLimit = max(10, displayLimit - 10)
+                    }
+                    loadBills()
+                }
+            }
+            Button("取消", role: .cancel) { billToDelete = nil }
+        } message: {
+            if let bill = billToDelete {
+                Text("将删除 ¥\(bill.amount) 的\(bill.category.rawValue)记录，此操作不可撤销")
+            }
+        }
+        .fullScreenCover(item: $billToEdit) { bill in
+            BillEditView(bill: bill) { loadBills() }
+        }
+    }
+
+    // MARK: - Month Selector
+
+    private var monthSelector: some View {
+        HStack {
+            Button {
+                changeMonth(by: -1)
+            } label: {
+                Image(systemName: "chevron.left")
+                    .frame(width: 44, height: 44)
+            }
+
+            Spacer()
+
+            Text(monthTitle)
+                .font(.headline)
+
+            Spacer()
+
+            Button {
+                changeMonth(by: 1)
+            } label: {
+                Image(systemName: "chevron.right")
+                    .frame(width: 44, height: 44)
+            }
+        }
+        .padding(.horizontal, 8)
+        .background(Color(.systemGroupedBackground))
+    }
+
+    private var monthTitle: String {
+        let f = DateFormatter()
+        f.dateFormat = "yyyy年M月"
+        f.locale = Locale(identifier: "zh_CN")
+        return f.string(from: selectedDate)
+    }
+
+    private func changeMonth(by value: Int) {
+        guard let newDate = Calendar.current.date(byAdding: .month, value: value, to: selectedDate) else { return }
+        selectedDate = newDate
+        displayLimit = 10
+        loadBills()
+    }
+
+    private func loadBills() {
+        bills      = DatabaseManager.shared.fetchBills(year: year, month: month, limit: displayLimit)
+        totalCount = DatabaseManager.shared.countBills(year: year, month: month)
+    }
+}
+
+// MARK: - Bill Row
+
+struct BillRowView: View {
+    let bill: Bill
+
+    private var dateStr: String {
+        let f = DateFormatter()
+        f.dateFormat = "M月d日"
+        f.locale = Locale(identifier: "zh_CN")
+        return f.string(from: bill.date)
+    }
+
+    var body: some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(bill.category.rawValue)
+                    .font(.headline)
+                Text(dateStr)
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+            }
+            Spacer()
+            Text("¥\(bill.amount)")
+                .font(.title3)
+                .fontWeight(.semibold)
+                .foregroundColor(.blue)
+        }
+        .padding(.vertical, 4)
+    }
+}

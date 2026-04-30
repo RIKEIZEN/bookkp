@@ -14,6 +14,8 @@
 		800C10160C844B0484E45F2BA1C5042F /* Bill.swift in Sources */ = {isa = PBXBuildFile; fileRef = 187021A625E8422AAA329D3488BD2357 /* Bill.swift */; };
 		7E3D5EEF8C9A407BB233BF0EDECC5ACD /* DatabaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA671E8AF7A648DDB103EF72CF59EE6A /* DatabaseManager.swift */; };
 		8FA7C3EADE5E42C480137CF96A36D35C /* BillFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B83965697F6149538172CAB5E2355A0C /* BillFormView.swift */; };
+		DFEEA656314A40A6B3399253173B9629 /* BillListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 146E6A47ACA74547BC5855E2032EF3FE /* BillListView.swift */; };
+		2B3AFF5A782048449198BA3BFBC93D57 /* BillEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 746DB110AA254603AE5A2E23C78499D2 /* BillEditView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -25,6 +27,8 @@
 		187021A625E8422AAA329D3488BD2357 /* Bill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bill.swift; sourceTree = "<group>"; };
 		FA671E8AF7A648DDB103EF72CF59EE6A /* DatabaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatabaseManager.swift; sourceTree = "<group>"; };
 		B83965697F6149538172CAB5E2355A0C /* BillFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillFormView.swift; sourceTree = "<group>"; };
+		146E6A47ACA74547BC5855E2032EF3FE /* BillListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillListView.swift; sourceTree = "<group>"; };
+		746DB110AA254603AE5A2E23C78499D2 /* BillEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillEditView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -72,6 +76,8 @@
 				8471CF04F4004978B8ED5CB42C5BB44A /* AuthView.swift */,
 				9BAE0D89BACB4942AB55EE53E0F0DED1 /* MainView.swift */,
 				B83965697F6149538172CAB5E2355A0C /* BillFormView.swift */,
+				146E6A47ACA74547BC5855E2032EF3FE /* BillListView.swift */,
+				746DB110AA254603AE5A2E23C78499D2 /* BillEditView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -167,6 +173,8 @@
 				8FA7C3EADE5E42C480137CF96A36D35C /* BillFormView.swift in Sources */,
 				800C10160C844B0484E45F2BA1C5042F /* Bill.swift in Sources */,
 				7E3D5EEF8C9A407BB233BF0EDECC5ACD /* DatabaseManager.swift in Sources */,
+				DFEEA656314A40A6B3399253173B9629 /* BillListView.swift in Sources */,
+				2B3AFF5A782048449198BA3BFBC93D57 /* BillEditView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

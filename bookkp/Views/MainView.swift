@@ -2,6 +2,7 @@ import SwiftUI
 
 struct MainView: View {
     @State private var showBillForm = false
+    @State private var showBillList = false
 
     var body: some View {
         NavigationStack {
@@ -29,6 +30,17 @@ struct MainView: View {
                             .foregroundColor(.white)
                             .cornerRadius(12)
                     }
+
+                    Button {
+                        showBillList = true
+                    } label: {
+                        Label("消费记录", systemImage: "list.bullet.rectangle")
+                            .frame(maxWidth: .infinity)
+                            .padding()
+                            .background(Color(.systemGray5))
+                            .foregroundColor(.primary)
+                            .cornerRadius(12)
+                    }
                 }
                 .padding(.horizontal, 32)
                 .padding(.bottom, 48)
@@ -38,6 +50,9 @@ struct MainView: View {
         }
         .fullScreenCover(isPresented: $showBillForm) {
             BillFormView()
+        }
+        .fullScreenCover(isPresented: $showBillList) {
+            BillListView()
         }
     }
 }
