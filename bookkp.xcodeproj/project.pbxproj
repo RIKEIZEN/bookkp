@@ -11,6 +11,9 @@
 		26425384569B4EC786D469DB345526BA /* AuthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8471CF04F4004978B8ED5CB42C5BB44A /* AuthView.swift */; };
 		75EEB8FC8ADD4DF6B6F82ED3C7531EF8 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BAE0D89BACB4942AB55EE53E0F0DED1 /* MainView.swift */; };
 		0F5621F0F6EE4F84A4B369C3F28C07D0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F33DAD70BD444494A11679059814D826 /* Assets.xcassets */; };
+		800C10160C844B0484E45F2BA1C5042F /* Bill.swift in Sources */ = {isa = PBXBuildFile; fileRef = 187021A625E8422AAA329D3488BD2357 /* Bill.swift */; };
+		7E3D5EEF8C9A407BB233BF0EDECC5ACD /* DatabaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA671E8AF7A648DDB103EF72CF59EE6A /* DatabaseManager.swift */; };
+		8FA7C3EADE5E42C480137CF96A36D35C /* BillFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B83965697F6149538172CAB5E2355A0C /* BillFormView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -19,6 +22,9 @@
 		8471CF04F4004978B8ED5CB42C5BB44A /* AuthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthView.swift; sourceTree = "<group>"; };
 		9BAE0D89BACB4942AB55EE53E0F0DED1 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
 		F33DAD70BD444494A11679059814D826 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		187021A625E8422AAA329D3488BD2357 /* Bill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bill.swift; sourceTree = "<group>"; };
+		FA671E8AF7A648DDB103EF72CF59EE6A /* DatabaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatabaseManager.swift; sourceTree = "<group>"; };
+		B83965697F6149538172CAB5E2355A0C /* BillFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillFormView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -53,6 +59,8 @@
 			children = (
 				925E33E10287445ABA17A2EE7AAB784C /* BookKPApp.swift */,
 				75A378383AB04DF2955955964677FEF5 /* Views */,
+				C82F092B570245DCBFBE748357890DE1 /* Models */,
+				72FD85AA033242C0900462ACEC989719 /* Database */,
 				F33DAD70BD444494A11679059814D826 /* Assets.xcassets */,
 			);
 			path = bookkp;
@@ -63,8 +71,25 @@
 			children = (
 				8471CF04F4004978B8ED5CB42C5BB44A /* AuthView.swift */,
 				9BAE0D89BACB4942AB55EE53E0F0DED1 /* MainView.swift */,
+				B83965697F6149538172CAB5E2355A0C /* BillFormView.swift */,
 			);
 			path = Views;
+			sourceTree = "<group>";
+		};
+		C82F092B570245DCBFBE748357890DE1 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				187021A625E8422AAA329D3488BD2357 /* Bill.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		72FD85AA033242C0900462ACEC989719 /* Database */ = {
+			isa = PBXGroup;
+			children = (
+				FA671E8AF7A648DDB103EF72CF59EE6A /* DatabaseManager.swift */,
+			);
+			path = Database;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -139,6 +164,9 @@
 				5F8553E648294049926AE150CEBB3218 /* BookKPApp.swift in Sources */,
 				26425384569B4EC786D469DB345526BA /* AuthView.swift in Sources */,
 				75EEB8FC8ADD4DF6B6F82ED3C7531EF8 /* MainView.swift in Sources */,
+				8FA7C3EADE5E42C480137CF96A36D35C /* BillFormView.swift in Sources */,
+				800C10160C844B0484E45F2BA1C5042F /* Bill.swift in Sources */,
+				7E3D5EEF8C9A407BB233BF0EDECC5ACD /* DatabaseManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -255,6 +283,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				OTHER_LDFLAGS = "-lsqlite3";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -285,6 +314,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				OTHER_LDFLAGS = "-lsqlite3";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
