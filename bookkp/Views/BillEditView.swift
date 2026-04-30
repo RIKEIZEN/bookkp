@@ -1,7 +1,10 @@
 import SwiftUI
+import SwiftData
 
 struct BillEditView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var modelContext
+    @Query(sort: \Category.order) private var categories: [Category]
 
     let bill: Bill
     let onSave: () -> Void
@@ -10,7 +13,6 @@ struct BillEditView: View {
     @State private var date: Date
     @State private var selectedCategory: String
     @State private var note: String
-    @State private var categoryNames: [String] = []
     @State private var showCancelAlert = false
     @State private var showConfirmSheet = false
 
@@ -38,7 +40,7 @@ struct BillEditView: View {
                     }
                     Section("分类") {
                         Picker("选择分类", selection: $selectedCategory) {
-                            ForEach(categoryNames, id: \.self) { Text($0).tag($0) }
+                            ForEach(categories, id: \.name) { Text($0.name).tag($0.name) }
                         }
                         .pickerStyle(.menu)
                     }
@@ -46,19 +48,14 @@ struct BillEditView: View {
                         TextField("选填", text: $note)
                     }
                 }
-
                 HStack(spacing: 16) {
                     Button { showCancelAlert = true } label: {
-                        Text("返回")
-                            .frame(maxWidth: .infinity).padding()
-                            .background(Color(.systemGray5)).foregroundColor(.primary)
-                            .cornerRadius(12)
+                        Text("返回").frame(maxWidth: .infinity).padding()
+                            .background(Color(.systemGray5)).foregroundColor(.primary).cornerRadius(12)
                     }
                     Button { showConfirmSheet = true } label: {
-                        Text("提交")
-                            .frame(maxWidth: .infinity).padding()
-                            .background(amountValid ? Color.blue : Color.gray).foregroundColor(.white)
-                            .cornerRadius(12)
+                        Text("提交").frame(maxWidth: .infinity).padding()
+                            .background(amountValid ? Color.blue : Color.gray).foregroundColor(.white).cornerRadius(12)
                     }
                     .disabled(!amountValid)
                 }
@@ -72,17 +69,15 @@ struct BillEditView: View {
                 ToolbarItem(placement: .navigationBarLeading) {
                     Button { showCancelAlert = true } label: {
                         HStack(spacing: 2) {
-                            Image(systemName: "chevron.left")
-                            Text("返回")
+                            Image(systemName: "chevron.left"); Text("返回")
                         }
                     }
                 }
             }
         }
         .onAppear {
-            categoryNames = DatabaseManager.shared.fetchCategoryNames()
-            if !categoryNames.contains(selectedCategory) {
-                selectedCategory = categoryNames.first ?? selectedCategory
+            if !categories.map(\.name).contains(selectedCategory) {
+                selectedCategory = categories.first?.name ?? selectedCategory
             }
         }
         .alert("放弃修改？", isPresented: $showCancelAlert) {
@@ -91,12 +86,9 @@ struct BillEditView: View {
         } message: { Text("修改的内容将不会保存") }
         .sheet(isPresented: $showConfirmSheet) {
             BillConfirmView(
-                amount: Int(amountText) ?? 0,
-                date: date,
-                category: selectedCategory,
-                note: note,
-                onConfirm: saveEdit,
-                onCancel: { showConfirmSheet = false }
+                amount: Int(amountText) ?? 0, date: date,
+                category: selectedCategory, note: note,
+                onConfirm: saveEdit, onCancel: { showConfirmSheet = false }
             )
         }
     }
@@ -107,13 +99,11 @@ struct BillEditView: View {
     }
 
     private func saveEdit() {
-        DatabaseManager.shared.updateBill(
-            id: bill.id,
-            amount: Int(amountText) ?? 0,
-            date: date,
-            category: selectedCategory,
-            note: note
-        )
+        bill.amount   = Int(amountText) ?? 0
+        bill.date     = date
+        bill.category = selectedCategory
+        bill.note     = note
+        try? modelContext.save()
         showConfirmSheet = false
         onSave()
         dismiss()

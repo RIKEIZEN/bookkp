@@ -7,34 +7,34 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		5F8553E648294049926AE150CEBB3218 /* BookKPApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 925E33E10287445ABA17A2EE7AAB784C /* BookKPApp.swift */; };
-		26425384569B4EC786D469DB345526BA /* AuthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8471CF04F4004978B8ED5CB42C5BB44A /* AuthView.swift */; };
-		75EEB8FC8ADD4DF6B6F82ED3C7531EF8 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BAE0D89BACB4942AB55EE53E0F0DED1 /* MainView.swift */; };
-		0F5621F0F6EE4F84A4B369C3F28C07D0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F33DAD70BD444494A11679059814D826 /* Assets.xcassets */; };
-		800C10160C844B0484E45F2BA1C5042F /* Bill.swift in Sources */ = {isa = PBXBuildFile; fileRef = 187021A625E8422AAA329D3488BD2357 /* Bill.swift */; };
-		7E3D5EEF8C9A407BB233BF0EDECC5ACD /* DatabaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA671E8AF7A648DDB103EF72CF59EE6A /* DatabaseManager.swift */; };
-		8FA7C3EADE5E42C480137CF96A36D35C /* BillFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B83965697F6149538172CAB5E2355A0C /* BillFormView.swift */; };
-		DFEEA656314A40A6B3399253173B9629 /* BillListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 146E6A47ACA74547BC5855E2032EF3FE /* BillListView.swift */; };
-		2B3AFF5A782048449198BA3BFBC93D57 /* BillEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 746DB110AA254603AE5A2E23C78499D2 /* BillEditView.swift */; };
-		80507D65C1904CF7A051E35B0AA4CA1A /* Category.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D9F63A41EA14BBDAC6B48C14756A4AF /* Category.swift */; };
-		DD8CF410202C46E2AE987435C0744448 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28FF2AC3DAB14644AF976F42C5416E8B /* SettingsView.swift */; };
 		071E46D6E9DE455295CD9C14CA3A5869 /* CategoryListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D97EB7E6E7E4EF8A9184169D182A745 /* CategoryListView.swift */; };
+		0F5621F0F6EE4F84A4B369C3F28C07D0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F33DAD70BD444494A11679059814D826 /* Assets.xcassets */; };
+		26425384569B4EC786D469DB345526BA /* AuthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8471CF04F4004978B8ED5CB42C5BB44A /* AuthView.swift */; };
+		2B3AFF5A782048449198BA3BFBC93D57 /* BillEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 746DB110AA254603AE5A2E23C78499D2 /* BillEditView.swift */; };
+		5F8553E648294049926AE150CEBB3218 /* BookKPApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 925E33E10287445ABA17A2EE7AAB784C /* BookKPApp.swift */; };
+		75EEB8FC8ADD4DF6B6F82ED3C7531EF8 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BAE0D89BACB4942AB55EE53E0F0DED1 /* MainView.swift */; };
+		7E3D5EEF8C9A407BB233BF0EDECC5ACD /* DatabaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA671E8AF7A648DDB103EF72CF59EE6A /* DatabaseManager.swift */; };
+		800C10160C844B0484E45F2BA1C5042F /* Bill.swift in Sources */ = {isa = PBXBuildFile; fileRef = 187021A625E8422AAA329D3488BD2357 /* Bill.swift */; };
+		80507D65C1904CF7A051E35B0AA4CA1A /* Category.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D9F63A41EA14BBDAC6B48C14756A4AF /* Category.swift */; };
+		8FA7C3EADE5E42C480137CF96A36D35C /* BillFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B83965697F6149538172CAB5E2355A0C /* BillFormView.swift */; };
+		DD8CF410202C46E2AE987435C0744448 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28FF2AC3DAB14644AF976F42C5416E8B /* SettingsView.swift */; };
+		DFEEA656314A40A6B3399253173B9629 /* BillListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 146E6A47ACA74547BC5855E2032EF3FE /* BillListView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		34766452319E4DA78CE60445D06EF1F2 /* bookkp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = bookkp.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		925E33E10287445ABA17A2EE7AAB784C /* BookKPApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookKPApp.swift; sourceTree = "<group>"; };
-		8471CF04F4004978B8ED5CB42C5BB44A /* AuthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthView.swift; sourceTree = "<group>"; };
-		9BAE0D89BACB4942AB55EE53E0F0DED1 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
-		F33DAD70BD444494A11679059814D826 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		187021A625E8422AAA329D3488BD2357 /* Bill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bill.swift; sourceTree = "<group>"; };
-		FA671E8AF7A648DDB103EF72CF59EE6A /* DatabaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatabaseManager.swift; sourceTree = "<group>"; };
-		B83965697F6149538172CAB5E2355A0C /* BillFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillFormView.swift; sourceTree = "<group>"; };
 		146E6A47ACA74547BC5855E2032EF3FE /* BillListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillListView.swift; sourceTree = "<group>"; };
-		746DB110AA254603AE5A2E23C78499D2 /* BillEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillEditView.swift; sourceTree = "<group>"; };
+		187021A625E8422AAA329D3488BD2357 /* Bill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bill.swift; sourceTree = "<group>"; };
 		1D9F63A41EA14BBDAC6B48C14756A4AF /* Category.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Category.swift; sourceTree = "<group>"; };
 		28FF2AC3DAB14644AF976F42C5416E8B /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		34766452319E4DA78CE60445D06EF1F2 /* bookkp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = bookkp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3D97EB7E6E7E4EF8A9184169D182A745 /* CategoryListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryListView.swift; sourceTree = "<group>"; };
+		746DB110AA254603AE5A2E23C78499D2 /* BillEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillEditView.swift; sourceTree = "<group>"; };
+		8471CF04F4004978B8ED5CB42C5BB44A /* AuthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthView.swift; sourceTree = "<group>"; };
+		925E33E10287445ABA17A2EE7AAB784C /* BookKPApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookKPApp.swift; sourceTree = "<group>"; };
+		9BAE0D89BACB4942AB55EE53E0F0DED1 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
+		B83965697F6149538172CAB5E2355A0C /* BillFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillFormView.swift; sourceTree = "<group>"; };
+		F33DAD70BD444494A11679059814D826 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		FA671E8AF7A648DDB103EF72CF59EE6A /* DatabaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatabaseManager.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -56,14 +56,6 @@
 			);
 			sourceTree = "<group>";
 		};
-		AAB82D62F1BF41FC8042E417B3C7DE08 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				34766452319E4DA78CE60445D06EF1F2 /* bookkp.app */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
 		35D723ED60B943D88732C72DE2BFCB46 /* bookkp */ = {
 			isa = PBXGroup;
 			children = (
@@ -74,6 +66,14 @@
 				F33DAD70BD444494A11679059814D826 /* Assets.xcassets */,
 			);
 			path = bookkp;
+			sourceTree = "<group>";
+		};
+		72FD85AA033242C0900462ACEC989719 /* Database */ = {
+			isa = PBXGroup;
+			children = (
+				FA671E8AF7A648DDB103EF72CF59EE6A /* DatabaseManager.swift */,
+			);
+			path = Database;
 			sourceTree = "<group>";
 		};
 		75A378383AB04DF2955955964677FEF5 /* Views */ = {
@@ -90,6 +90,14 @@
 			path = Views;
 			sourceTree = "<group>";
 		};
+		AAB82D62F1BF41FC8042E417B3C7DE08 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				34766452319E4DA78CE60445D06EF1F2 /* bookkp.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
 		C82F092B570245DCBFBE748357890DE1 /* Models */ = {
 			isa = PBXGroup;
 			children = (
@@ -97,14 +105,6 @@
 				1D9F63A41EA14BBDAC6B48C14756A4AF /* Category.swift */,
 			);
 			path = Models;
-			sourceTree = "<group>";
-		};
-		72FD85AA033242C0900462ACEC989719 /* Database */ = {
-			isa = PBXGroup;
-			children = (
-				FA671E8AF7A648DDB103EF72CF59EE6A /* DatabaseManager.swift */,
-			);
-			path = Database;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -144,7 +144,7 @@
 			};
 			buildConfigurationList = 482714D74E2C4DD7B1DABCE52E1AE0B5 /* Build configuration list for PBXProject "bookkp" */;
 			compatibilityVersion = "Xcode 14.0";
-			developmentRegion = zh-Hans;
+			developmentRegion = "zh-Hans";
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				"zh-Hans",
@@ -181,8 +181,7 @@
 				75EEB8FC8ADD4DF6B6F82ED3C7531EF8 /* MainView.swift in Sources */,
 				8FA7C3EADE5E42C480137CF96A36D35C /* BillFormView.swift in Sources */,
 				800C10160C844B0484E45F2BA1C5042F /* Bill.swift in Sources */,
-				7E3D5EEF8C9A407BB233BF0EDECC5ACD /* DatabaseManager.swift in Sources */,
-				DFEEA656314A40A6B3399253173B9629 /* BillListView.swift in Sources */,
+					DFEEA656314A40A6B3399253173B9629 /* BillListView.swift in Sources */,
 				2B3AFF5A782048449198BA3BFBC93D57 /* BillEditView.swift in Sources */,
 				80507D65C1904CF7A051E35B0AA4CA1A /* Category.swift in Sources */,
 				DD8CF410202C46E2AE987435C0744448 /* SettingsView.swift in Sources */,
@@ -193,6 +192,55 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
+		0A7FA6CD25AF426AB8EDD327F73456AA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNINITIALIZED = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		9079FBB6726D442E9DF29F5073AB992C /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -240,7 +288,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -250,52 +298,35 @@
 			};
 			name = Debug;
 		};
-		0A7FA6CD25AF426AB8EDD327F73456AA /* Release */ = {
+		993EF75938A441578F4D66D8856EFF19 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNINITIALIZED = YES;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_NS_ASSERTIONS = NO;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-				MTL_FAST_MATH = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Q25QM2UBKB;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = BookKP;
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "BookKP 需要使用 Face ID 验证您的身份";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = "-lsqlite3";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.richo-life.bookkp";
+				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
-				SWIFT_COMPILATION_MODE = wholemodule;
-				VALIDATE_PRODUCT = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
@@ -303,10 +334,10 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				OTHER_LDFLAGS = "-lsqlite3";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Q25QM2UBKB;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = BookKP;
@@ -315,13 +346,14 @@
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.lee.bookkp";
+				OTHER_LDFLAGS = "-lsqlite3";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.richo-life.bookkp";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -329,37 +361,6 @@
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
-		};
-		993EF75938A441578F4D66D8856EFF19 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				OTHER_LDFLAGS = "-lsqlite3";
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = BookKP;
-				INFOPLIST_KEY_NSFaceIDUsageDescription = "BookKP 需要使用 Face ID 验证您的身份";
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.lee.bookkp";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
-			};
-			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
@@ -383,7 +384,6 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
 	};
 	rootObject = 06710D94AD174A9CB42E8723CEC0C79B /* Project object */;
 }

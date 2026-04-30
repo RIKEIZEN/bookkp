@@ -1,13 +1,15 @@
 import SwiftUI
+import SwiftData
 
 struct BillFormView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var modelContext
+    @Query(sort: \Category.order) private var categories: [Category]
 
     @State private var amountText = ""
     @State private var date = Date()
     @State private var selectedCategory = ""
     @State private var note = ""
-    @State private var categoryNames: [String] = []
     @State private var showCancelAlert = false
     @State private var showConfirmSheet = false
 
@@ -26,7 +28,7 @@ struct BillFormView: View {
                     }
                     Section("分类") {
                         Picker("选择分类", selection: $selectedCategory) {
-                            ForEach(categoryNames, id: \.self) { Text($0).tag($0) }
+                            ForEach(categories, id: \.name) { Text($0.name).tag($0.name) }
                         }
                         .pickerStyle(.menu)
                     }
@@ -34,7 +36,6 @@ struct BillFormView: View {
                         TextField("选填", text: $note)
                     }
                 }
-
                 Button { showConfirmSheet = true } label: {
                     Text("提交")
                         .frame(maxWidth: .infinity).padding()
@@ -52,16 +53,14 @@ struct BillFormView: View {
                 ToolbarItem(placement: .navigationBarLeading) {
                     Button { showCancelAlert = true } label: {
                         HStack(spacing: 2) {
-                            Image(systemName: "chevron.left")
-                            Text("返回")
+                            Image(systemName: "chevron.left"); Text("返回")
                         }
                     }
                 }
             }
         }
         .onAppear {
-            categoryNames = DatabaseManager.shared.fetchCategoryNames()
-            if selectedCategory.isEmpty { selectedCategory = categoryNames.first ?? "" }
+            if selectedCategory.isEmpty { selectedCategory = categories.first?.name ?? "" }
         }
         .alert("放弃录入？", isPresented: $showCancelAlert) {
             Button("放弃", role: .destructive) { dismiss() }
@@ -69,12 +68,9 @@ struct BillFormView: View {
         } message: { Text("已输入的信息将不会保存") }
         .sheet(isPresented: $showConfirmSheet) {
             BillConfirmView(
-                amount: Int(amountText) ?? 0,
-                date: date,
-                category: selectedCategory,
-                note: note,
-                onConfirm: saveBill,
-                onCancel: { showConfirmSheet = false }
+                amount: Int(amountText) ?? 0, date: date,
+                category: selectedCategory, note: note,
+                onConfirm: saveBill, onCancel: { showConfirmSheet = false }
             )
         }
     }
@@ -85,12 +81,10 @@ struct BillFormView: View {
     }
 
     private func saveBill() {
-        DatabaseManager.shared.insertBill(
+        modelContext.insert(Bill(
             amount: Int(amountText) ?? 0,
-            date: date,
-            category: selectedCategory,
-            note: note
-        )
+            date: date, category: selectedCategory, note: note
+        ))
         showConfirmSheet = false
         dismiss()
     }
@@ -106,8 +100,7 @@ struct BillConfirmView: View {
 
     private var dateStr: String {
         let f = DateFormatter()
-        f.dateStyle = .long
-        f.locale = Locale(identifier: "zh_CN")
+        f.dateStyle = .long; f.locale = Locale(identifier: "zh_CN")
         return f.string(from: date)
     }
 

@@ -1,7 +1,9 @@
 import SwiftUI
+import SwiftData
 
 struct BillListView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var modelContext
 
     @State private var selectedDate = Date()
     @State private var bills: [Bill] = []
@@ -10,7 +12,7 @@ struct BillListView: View {
     @State private var billToDelete: Bill?
     @State private var billToEdit: Bill?
 
-    private var year: Int  { Calendar.current.component(.year,  from: selectedDate) }
+    private var year:  Int { Calendar.current.component(.year,  from: selectedDate) }
     private var month: Int { Calendar.current.component(.month, from: selectedDate) }
 
     var body: some View {
@@ -20,28 +22,22 @@ struct BillListView: View {
 
                 if bills.isEmpty {
                     Spacer()
-                    Text("本月暂无消费记录")
-                        .foregroundColor(.secondary)
+                    Text("本月暂无消费记录").foregroundColor(.secondary)
                     Spacer()
                 } else {
                     List {
                         ForEach(bills) { bill in
                             BillRowView(bill: bill)
                                 .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                                    Button(role: .destructive) {
-                                        billToDelete = bill
-                                    } label: {
+                                    Button(role: .destructive) { billToDelete = bill } label: {
                                         Label("删除", systemImage: "trash")
                                     }
-                                    Button {
-                                        billToEdit = bill
-                                    } label: {
+                                    Button { billToEdit = bill } label: {
                                         Label("修改", systemImage: "pencil")
                                     }
                                     .tint(.orange)
                                 }
                         }
-
                         if bills.count < totalCount {
                             Button {
                                 displayLimit += 10
@@ -50,8 +46,7 @@ struct BillListView: View {
                                 HStack {
                                     Spacer()
                                     Text("更多消费（还有 \(totalCount - bills.count) 条）")
-                                        .font(.subheadline)
-                                        .foregroundColor(.blue)
+                                        .font(.subheadline).foregroundColor(.blue)
                                     Spacer()
                                 }
                                 .padding(.vertical, 8)
@@ -66,12 +61,9 @@ struct BillListView: View {
             .navigationBarBackButtonHidden(true)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
-                    Button {
-                        dismiss()
-                    } label: {
+                    Button { dismiss() } label: {
                         HStack(spacing: 2) {
-                            Image(systemName: "chevron.left")
-                            Text("返回")
+                            Image(systemName: "chevron.left"); Text("返回")
                         }
                     }
                 }
@@ -84,11 +76,10 @@ struct BillListView: View {
         )) {
             Button("删除", role: .destructive) {
                 if let bill = billToDelete {
-                    DatabaseManager.shared.deleteBill(id: bill.id)
+                    modelContext.delete(bill)
+                    try? modelContext.save()
                     billToDelete = nil
-                    if displayLimit > 10 && bills.count - 1 <= displayLimit - 10 {
-                        displayLimit = max(10, displayLimit - 10)
-                    }
+                    if bills.count - 1 < displayLimit - 10 { displayLimit = max(10, displayLimit - 10) }
                     loadBills()
                 }
             }
@@ -107,25 +98,14 @@ struct BillListView: View {
 
     private var monthSelector: some View {
         HStack {
-            Button {
-                changeMonth(by: -1)
-            } label: {
-                Image(systemName: "chevron.left")
-                    .frame(width: 44, height: 44)
+            Button { changeMonth(by: -1) } label: {
+                Image(systemName: "chevron.left").frame(width: 44, height: 44)
             }
-
             Spacer()
-
-            Text(monthTitle)
-                .font(.headline)
-
+            Text(monthTitle).font(.headline)
             Spacer()
-
-            Button {
-                changeMonth(by: 1)
-            } label: {
-                Image(systemName: "chevron.right")
-                    .frame(width: 44, height: 44)
+            Button { changeMonth(by: 1) } label: {
+                Image(systemName: "chevron.right").frame(width: 44, height: 44)
             }
         }
         .padding(.horizontal, 8)
@@ -134,21 +114,37 @@ struct BillListView: View {
 
     private var monthTitle: String {
         let f = DateFormatter()
-        f.dateFormat = "yyyy年M月"
-        f.locale = Locale(identifier: "zh_CN")
+        f.dateFormat = "yyyy年M月"; f.locale = Locale(identifier: "zh_CN")
         return f.string(from: selectedDate)
     }
 
     private func changeMonth(by value: Int) {
-        guard let newDate = Calendar.current.date(byAdding: .month, value: value, to: selectedDate) else { return }
-        selectedDate = newDate
+        guard let d = Calendar.current.date(byAdding: .month, value: value, to: selectedDate) else { return }
+        selectedDate = d
         displayLimit = 10
         loadBills()
     }
 
     private func loadBills() {
-        bills      = DatabaseManager.shared.fetchBills(year: year, month: month, limit: displayLimit)
-        totalCount = DatabaseManager.shared.countBills(year: year, month: month)
+        let (start, end) = monthRange(year: year, month: month)
+        var desc = FetchDescriptor<Bill>(
+            predicate: #Predicate { $0.date >= start && $0.date < end },
+            sortBy: [SortDescriptor(\.date, order: .reverse)]
+        )
+        desc.fetchLimit = displayLimit
+        bills = (try? modelContext.fetch(desc)) ?? []
+
+        let countDesc = FetchDescriptor<Bill>(
+            predicate: #Predicate { $0.date >= start && $0.date < end }
+        )
+        totalCount = (try? modelContext.fetchCount(countDesc)) ?? 0
+    }
+
+    private func monthRange(year: Int, month: Int) -> (Date, Date) {
+        var c = DateComponents(); c.year = year; c.month = month; c.day = 1
+        let cal = Calendar.current
+        let start = cal.date(from: c)!
+        return (start, cal.date(byAdding: .month, value: 1, to: start)!)
     }
 }
 
@@ -158,32 +154,21 @@ struct BillRowView: View {
     let bill: Bill
 
     private var dateStr: String {
-        let f = DateFormatter()
-        f.dateFormat = "M月d日"
-        f.locale = Locale(identifier: "zh_CN")
+        let f = DateFormatter(); f.dateFormat = "M月d日"; f.locale = Locale(identifier: "zh_CN")
         return f.string(from: bill.date)
     }
 
     var body: some View {
         HStack(alignment: .top) {
             VStack(alignment: .leading, spacing: 4) {
-                Text(bill.category)
-                    .font(.headline)
-                Text(dateStr)
-                    .font(.caption)
-                    .foregroundColor(.secondary)
+                Text(bill.category).font(.headline)
+                Text(dateStr).font(.caption).foregroundColor(.secondary)
                 if !bill.note.isEmpty {
-                    Text(bill.note)
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-                        .lineLimit(1)
+                    Text(bill.note).font(.caption).foregroundColor(.secondary).lineLimit(1)
                 }
             }
             Spacer()
-            Text("¥\(bill.amount)")
-                .font(.title3)
-                .fontWeight(.semibold)
-                .foregroundColor(.blue)
+            Text("¥\(bill.amount)").font(.title3).fontWeight(.semibold).foregroundColor(.blue)
         }
         .padding(.vertical, 4)
     }

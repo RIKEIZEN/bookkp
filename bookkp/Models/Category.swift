@@ -1,7 +1,13 @@
+import SwiftData
 import Foundation
 
-struct Category: Identifiable {
-    let id: Int64
+@Model
+class Category {
     var name: String
-    var billCount: Int
+    var order: Int
+
+    init(name: String, order: Int) {
+        self.name  = name
+        self.order = order
+    }
 }

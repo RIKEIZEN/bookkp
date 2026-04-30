@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 
 @main
 struct BookKPApp: App {
@@ -6,5 +7,6 @@ struct BookKPApp: App {
         WindowGroup {
             AuthView()
         }
+        .modelContainer(for: [Bill.self, Category.self])
     }
 }
