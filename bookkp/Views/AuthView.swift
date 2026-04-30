@@ -50,6 +50,11 @@ struct AuthView: View {
     }
 
     private func authenticate() {
+#if targetEnvironment(simulator)
+        // 模拟器不支持真实生物识别，直接通过
+        isAuthenticated = true
+        return
+#endif
         let context = LAContext()
         var error: NSError?
 
@@ -58,7 +63,6 @@ struct AuthView: View {
             policy = .deviceOwnerAuthenticationWithBiometrics
             useBiometrics = true
         } else {
-            // 生物识别不可用（模拟器未注册、设备不支持等），降级为设备密码
             policy = .deviceOwnerAuthentication
             useBiometrics = false
         }
