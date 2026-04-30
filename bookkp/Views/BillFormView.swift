@@ -35,26 +35,29 @@ struct BillFormView: View {
                     }
                 }
 
-                HStack(spacing: 16) {
-                    Button { showCancelAlert = true } label: {
-                        Text("返回")
-                            .frame(maxWidth: .infinity).padding()
-                            .background(Color(.systemGray5)).foregroundColor(.primary)
-                            .cornerRadius(12)
-                    }
-                    Button { showConfirmSheet = true } label: {
-                        Text("提交")
-                            .frame(maxWidth: .infinity).padding()
-                            .background(amountValid ? Color.blue : Color.gray).foregroundColor(.white)
-                            .cornerRadius(12)
-                    }
-                    .disabled(!amountValid)
+                Button { showConfirmSheet = true } label: {
+                    Text("提交")
+                        .frame(maxWidth: .infinity).padding()
+                        .background(amountValid ? Color.blue : Color.gray).foregroundColor(.white)
+                        .cornerRadius(12)
                 }
+                .disabled(!amountValid)
                 .padding(.horizontal, 20).padding(.vertical, 16)
                 .background(Color(.systemGroupedBackground))
             }
             .navigationTitle("录入账单")
             .navigationBarTitleDisplayMode(.inline)
+            .navigationBarBackButtonHidden(true)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    Button { showCancelAlert = true } label: {
+                        HStack(spacing: 2) {
+                            Image(systemName: "chevron.left")
+                            Text("返回")
+                        }
+                    }
+                }
+            }
         }
         .onAppear {
             categoryNames = DatabaseManager.shared.fetchCategoryNames()
