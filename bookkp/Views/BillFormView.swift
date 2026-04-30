@@ -5,7 +5,8 @@ struct BillFormView: View {
 
     @State private var amountText = ""
     @State private var date = Date()
-    @State private var category = Bill.Category.food
+    @State private var selectedCategory = ""
+    @State private var categoryNames: [String] = []
     @State private var showCancelAlert = false
     @State private var showConfirmSheet = false
 
@@ -19,19 +20,15 @@ struct BillFormView: View {
                     }
 
                     Section("日期") {
-                        DatePicker(
-                            "选择日期",
-                            selection: $date,
-                            displayedComponents: [.date]
-                        )
-                        .datePickerStyle(.compact)
-                        .environment(\.locale, Locale(identifier: "zh_CN"))
+                        DatePicker("选择日期", selection: $date, displayedComponents: [.date])
+                            .datePickerStyle(.compact)
+                            .environment(\.locale, Locale(identifier: "zh_CN"))
                     }
 
                     Section("分类") {
-                        Picker("选择分类", selection: $category) {
-                            ForEach(Bill.Category.allCases, id: \.self) { cat in
-                                Text(cat.rawValue).tag(cat)
+                        Picker("选择分类", selection: $selectedCategory) {
+                            ForEach(categoryNames, id: \.self) { name in
+                                Text(name).tag(name)
                             }
                         }
                         .pickerStyle(.menu)
@@ -41,40 +38,37 @@ struct BillFormView: View {
                 HStack(spacing: 16) {
                     Button { showCancelAlert = true } label: {
                         Text("返回")
-                            .frame(maxWidth: .infinity)
-                            .padding()
-                            .background(Color(.systemGray5))
-                            .foregroundColor(.primary)
+                            .frame(maxWidth: .infinity).padding()
+                            .background(Color(.systemGray5)).foregroundColor(.primary)
                             .cornerRadius(12)
                     }
                     Button { showConfirmSheet = true } label: {
                         Text("提交")
-                            .frame(maxWidth: .infinity)
-                            .padding()
-                            .background(amountValid ? Color.blue : Color.gray)
-                            .foregroundColor(.white)
+                            .frame(maxWidth: .infinity).padding()
+                            .background(amountValid ? Color.blue : Color.gray).foregroundColor(.white)
                             .cornerRadius(12)
                     }
                     .disabled(!amountValid)
                 }
-                .padding(.horizontal, 20)
-                .padding(.vertical, 16)
+                .padding(.horizontal, 20).padding(.vertical, 16)
                 .background(Color(.systemGroupedBackground))
             }
             .navigationTitle("录入账单")
             .navigationBarTitleDisplayMode(.inline)
         }
+        .onAppear {
+            categoryNames = DatabaseManager.shared.fetchCategoryNames()
+            if selectedCategory.isEmpty { selectedCategory = categoryNames.first ?? "" }
+        }
         .alert("放弃录入？", isPresented: $showCancelAlert) {
             Button("放弃", role: .destructive) { dismiss() }
             Button("继续录入", role: .cancel) {}
-        } message: {
-            Text("已输入的信息将不会保存")
-        }
+        } message: { Text("已输入的信息将不会保存") }
         .sheet(isPresented: $showConfirmSheet) {
             BillConfirmView(
                 amount: Int(amountText) ?? 0,
                 date: date,
-                category: category,
+                category: selectedCategory,
                 onConfirm: saveBill,
                 onCancel: { showConfirmSheet = false }
             )
@@ -83,15 +77,11 @@ struct BillFormView: View {
 
     private var amountValid: Bool {
         guard let val = Int(amountText) else { return false }
-        return val >= 0
+        return val >= 0 && !selectedCategory.isEmpty
     }
 
     private func saveBill() {
-        DatabaseManager.shared.insertBill(
-            amount: Int(amountText) ?? 0,
-            date: date,
-            category: category.rawValue
-        )
+        DatabaseManager.shared.insertBill(amount: Int(amountText) ?? 0, date: date, category: selectedCategory)
         showConfirmSheet = false
         dismiss()
     }
@@ -100,7 +90,7 @@ struct BillFormView: View {
 struct BillConfirmView: View {
     let amount: Int
     let date: Date
-    let category: Bill.Category
+    let category: String
     let onConfirm: () -> Void
     let onCancel: () -> Void
 
@@ -115,43 +105,29 @@ struct BillConfirmView: View {
         NavigationStack {
             VStack(spacing: 0) {
                 Spacer().frame(height: 32)
-                Text("确认账单信息")
-                    .font(.title2).fontWeight(.bold)
+                Text("确认账单信息").font(.title2).fontWeight(.bold)
                 Spacer().frame(height: 32)
-
                 VStack(spacing: 0) {
                     infoRow(label: "金额", value: "¥\(amount)")
                     Divider().padding(.leading)
                     infoRow(label: "日期", value: dateStr)
                     Divider().padding(.leading)
-                    infoRow(label: "分类", value: category.rawValue)
+                    infoRow(label: "分类", value: category)
                 }
                 .background(Color(.secondarySystemGroupedBackground))
-                .cornerRadius(12)
-                .padding(.horizontal)
-
+                .cornerRadius(12).padding(.horizontal)
                 Spacer()
-
                 HStack(spacing: 16) {
                     Button(action: onCancel) {
-                        Text("返回修改")
-                            .frame(maxWidth: .infinity)
-                            .padding()
-                            .background(Color(.systemGray5))
-                            .foregroundColor(.primary)
-                            .cornerRadius(12)
+                        Text("返回修改").frame(maxWidth: .infinity).padding()
+                            .background(Color(.systemGray5)).foregroundColor(.primary).cornerRadius(12)
                     }
                     Button(action: onConfirm) {
-                        Text("确认提交")
-                            .frame(maxWidth: .infinity)
-                            .padding()
-                            .background(Color.blue)
-                            .foregroundColor(.white)
-                            .cornerRadius(12)
+                        Text("确认提交").frame(maxWidth: .infinity).padding()
+                            .background(Color.blue).foregroundColor(.white).cornerRadius(12)
                     }
                 }
-                .padding(.horizontal, 20)
-                .padding(.bottom, 40)
+                .padding(.horizontal, 20).padding(.bottom, 40)
             }
             .background(Color(.systemGroupedBackground))
         }
@@ -163,7 +139,6 @@ struct BillConfirmView: View {
             Text(label).foregroundColor(.secondary)
             Spacer()
             Text(value).fontWeight(.medium)
-        }
-        .padding()
+        }.padding()
     }
 }

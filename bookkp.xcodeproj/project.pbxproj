@@ -16,6 +16,9 @@
 		8FA7C3EADE5E42C480137CF96A36D35C /* BillFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B83965697F6149538172CAB5E2355A0C /* BillFormView.swift */; };
 		DFEEA656314A40A6B3399253173B9629 /* BillListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 146E6A47ACA74547BC5855E2032EF3FE /* BillListView.swift */; };
 		2B3AFF5A782048449198BA3BFBC93D57 /* BillEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 746DB110AA254603AE5A2E23C78499D2 /* BillEditView.swift */; };
+		80507D65C1904CF7A051E35B0AA4CA1A /* Category.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D9F63A41EA14BBDAC6B48C14756A4AF /* Category.swift */; };
+		DD8CF410202C46E2AE987435C0744448 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28FF2AC3DAB14644AF976F42C5416E8B /* SettingsView.swift */; };
+		071E46D6E9DE455295CD9C14CA3A5869 /* CategoryListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D97EB7E6E7E4EF8A9184169D182A745 /* CategoryListView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -29,6 +32,9 @@
 		B83965697F6149538172CAB5E2355A0C /* BillFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillFormView.swift; sourceTree = "<group>"; };
 		146E6A47ACA74547BC5855E2032EF3FE /* BillListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillListView.swift; sourceTree = "<group>"; };
 		746DB110AA254603AE5A2E23C78499D2 /* BillEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillEditView.swift; sourceTree = "<group>"; };
+		1D9F63A41EA14BBDAC6B48C14756A4AF /* Category.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Category.swift; sourceTree = "<group>"; };
+		28FF2AC3DAB14644AF976F42C5416E8B /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		3D97EB7E6E7E4EF8A9184169D182A745 /* CategoryListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryListView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -78,6 +84,8 @@
 				B83965697F6149538172CAB5E2355A0C /* BillFormView.swift */,
 				146E6A47ACA74547BC5855E2032EF3FE /* BillListView.swift */,
 				746DB110AA254603AE5A2E23C78499D2 /* BillEditView.swift */,
+				28FF2AC3DAB14644AF976F42C5416E8B /* SettingsView.swift */,
+				3D97EB7E6E7E4EF8A9184169D182A745 /* CategoryListView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -86,6 +94,7 @@
 			isa = PBXGroup;
 			children = (
 				187021A625E8422AAA329D3488BD2357 /* Bill.swift */,
+				1D9F63A41EA14BBDAC6B48C14756A4AF /* Category.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -175,6 +184,9 @@
 				7E3D5EEF8C9A407BB233BF0EDECC5ACD /* DatabaseManager.swift in Sources */,
 				DFEEA656314A40A6B3399253173B9629 /* BillListView.swift in Sources */,
 				2B3AFF5A782048449198BA3BFBC93D57 /* BillEditView.swift in Sources */,
+				80507D65C1904CF7A051E35B0AA4CA1A /* Category.swift in Sources */,
+				DD8CF410202C46E2AE987435C0744448 /* SettingsView.swift in Sources */,
+				071E46D6E9DE455295CD9C14CA3A5869 /* CategoryListView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
