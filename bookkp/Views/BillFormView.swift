@@ -6,6 +6,7 @@ struct BillFormView: View {
     @State private var amountText = ""
     @State private var date = Date()
     @State private var selectedCategory = ""
+    @State private var note = ""
     @State private var categoryNames: [String] = []
     @State private var showCancelAlert = false
     @State private var showConfirmSheet = false
@@ -18,20 +19,19 @@ struct BillFormView: View {
                         TextField("请输入整数金额", text: $amountText)
                             .keyboardType(.numberPad)
                     }
-
                     Section("日期") {
                         DatePicker("选择日期", selection: $date, displayedComponents: [.date])
                             .datePickerStyle(.compact)
                             .environment(\.locale, Locale(identifier: "zh_CN"))
                     }
-
                     Section("分类") {
                         Picker("选择分类", selection: $selectedCategory) {
-                            ForEach(categoryNames, id: \.self) { name in
-                                Text(name).tag(name)
-                            }
+                            ForEach(categoryNames, id: \.self) { Text($0).tag($0) }
                         }
                         .pickerStyle(.menu)
+                    }
+                    Section("备注") {
+                        TextField("选填", text: $note)
                     }
                 }
 
@@ -72,6 +72,7 @@ struct BillFormView: View {
                 amount: Int(amountText) ?? 0,
                 date: date,
                 category: selectedCategory,
+                note: note,
                 onConfirm: saveBill,
                 onCancel: { showConfirmSheet = false }
             )
@@ -84,7 +85,12 @@ struct BillFormView: View {
     }
 
     private func saveBill() {
-        DatabaseManager.shared.insertBill(amount: Int(amountText) ?? 0, date: date, category: selectedCategory)
+        DatabaseManager.shared.insertBill(
+            amount: Int(amountText) ?? 0,
+            date: date,
+            category: selectedCategory,
+            note: note
+        )
         showConfirmSheet = false
         dismiss()
     }
@@ -94,6 +100,7 @@ struct BillConfirmView: View {
     let amount: Int
     let date: Date
     let category: String
+    let note: String
     let onConfirm: () -> Void
     let onCancel: () -> Void
 
@@ -116,6 +123,10 @@ struct BillConfirmView: View {
                     infoRow(label: "日期", value: dateStr)
                     Divider().padding(.leading)
                     infoRow(label: "分类", value: category)
+                    if !note.isEmpty {
+                        Divider().padding(.leading)
+                        infoRow(label: "备注", value: note)
+                    }
                 }
                 .background(Color(.secondarySystemGroupedBackground))
                 .cornerRadius(12).padding(.horizontal)

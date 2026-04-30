@@ -5,4 +5,5 @@ struct Bill: Identifiable {
     var amount: Int
     var date: Date
     var category: String
+    var note: String
 }

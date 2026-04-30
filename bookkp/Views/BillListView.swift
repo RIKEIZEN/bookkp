@@ -165,13 +165,19 @@ struct BillRowView: View {
     }
 
     var body: some View {
-        HStack {
+        HStack(alignment: .top) {
             VStack(alignment: .leading, spacing: 4) {
                 Text(bill.category)
                     .font(.headline)
                 Text(dateStr)
                     .font(.caption)
                     .foregroundColor(.secondary)
+                if !bill.note.isEmpty {
+                    Text(bill.note)
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                        .lineLimit(1)
+                }
             }
             Spacer()
             Text("¥\(bill.amount)")

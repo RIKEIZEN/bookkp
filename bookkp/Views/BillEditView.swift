@@ -9,6 +9,7 @@ struct BillEditView: View {
     @State private var amountText: String
     @State private var date: Date
     @State private var selectedCategory: String
+    @State private var note: String
     @State private var categoryNames: [String] = []
     @State private var showCancelAlert = false
     @State private var showConfirmSheet = false
@@ -19,6 +20,7 @@ struct BillEditView: View {
         _amountText       = State(initialValue: String(bill.amount))
         _date             = State(initialValue: bill.date)
         _selectedCategory = State(initialValue: bill.category)
+        _note             = State(initialValue: bill.note)
     }
 
     var body: some View {
@@ -36,11 +38,12 @@ struct BillEditView: View {
                     }
                     Section("分类") {
                         Picker("选择分类", selection: $selectedCategory) {
-                            ForEach(categoryNames, id: \.self) { name in
-                                Text(name).tag(name)
-                            }
+                            ForEach(categoryNames, id: \.self) { Text($0).tag($0) }
                         }
                         .pickerStyle(.menu)
+                    }
+                    Section("备注") {
+                        TextField("选填", text: $note)
                     }
                 }
 
@@ -64,6 +67,17 @@ struct BillEditView: View {
             }
             .navigationTitle("修改账单")
             .navigationBarTitleDisplayMode(.inline)
+            .navigationBarBackButtonHidden(true)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    Button { showCancelAlert = true } label: {
+                        HStack(spacing: 2) {
+                            Image(systemName: "chevron.left")
+                            Text("返回")
+                        }
+                    }
+                }
+            }
         }
         .onAppear {
             categoryNames = DatabaseManager.shared.fetchCategoryNames()
@@ -80,6 +94,7 @@ struct BillEditView: View {
                 amount: Int(amountText) ?? 0,
                 date: date,
                 category: selectedCategory,
+                note: note,
                 onConfirm: saveEdit,
                 onCancel: { showConfirmSheet = false }
             )
@@ -96,7 +111,8 @@ struct BillEditView: View {
             id: bill.id,
             amount: Int(amountText) ?? 0,
             date: date,
-            category: selectedCategory
+            category: selectedCategory,
+            note: note
         )
         showConfirmSheet = false
         onSave()
