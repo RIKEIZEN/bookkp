@@ -51,10 +51,8 @@ struct AuthView: View {
 
     private func authenticate() {
 #if targetEnvironment(simulator)
-        // 模拟器不支持真实生物识别，直接通过
         isAuthenticated = true
-        return
-#endif
+#else
         let context = LAContext()
         var error: NSError?
 
@@ -79,5 +77,6 @@ struct AuthView: View {
                 }
             }
         }
+#endif
     }
 }

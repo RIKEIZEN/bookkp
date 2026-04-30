@@ -95,7 +95,7 @@ struct BillListView: View {
             Button("取消", role: .cancel) { billToDelete = nil }
         } message: {
             if let bill = billToDelete {
-                Text("将删除 ¥\(bill.amount) 的\(bill.category.rawValue)记录，此操作不可撤销")
+                Text("将删除 ¥\(bill.amount) 的\(bill.category)记录，此操作不可撤销")
             }
         }
         .fullScreenCover(item: $billToEdit) { bill in
@@ -167,7 +167,7 @@ struct BillRowView: View {
     var body: some View {
         HStack {
             VStack(alignment: .leading, spacing: 4) {
-                Text(bill.category.rawValue)
+                Text(bill.category)
                     .font(.headline)
                 Text(dateStr)
                     .font(.caption)
