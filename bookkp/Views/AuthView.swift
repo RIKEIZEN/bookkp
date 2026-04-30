@@ -4,6 +4,7 @@ import LocalAuthentication
 struct AuthView: View {
     @State private var isAuthenticated = false
     @State private var errorMessage = ""
+    @State private var useBiometrics = true
 
     var body: some View {
         if isAuthenticated {
@@ -12,7 +13,7 @@ struct AuthView: View {
             VStack(spacing: 24) {
                 Spacer()
 
-                Image(systemName: "faceid")
+                Image(systemName: useBiometrics ? "faceid" : "lock.fill")
                     .font(.system(size: 72))
                     .foregroundColor(.blue)
 
@@ -20,7 +21,7 @@ struct AuthView: View {
                     .font(.largeTitle)
                     .fontWeight(.bold)
 
-                Text("请完成生物识别验证以继续")
+                Text(useBiometrics ? "请完成生物识别验证以继续" : "请使用设备密码验证")
                     .foregroundColor(.secondary)
 
                 if !errorMessage.isEmpty {
@@ -34,7 +35,7 @@ struct AuthView: View {
                 Spacer()
 
                 Button(action: authenticate) {
-                    Label("验证身份", systemImage: "faceid")
+                    Label("验证身份", systemImage: useBiometrics ? "faceid" : "lock.fill")
                         .frame(maxWidth: .infinity)
                         .padding()
                         .background(Color.blue)
@@ -52,13 +53,18 @@ struct AuthView: View {
         let context = LAContext()
         var error: NSError?
 
-        guard context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error) else {
-            errorMessage = error?.localizedDescription ?? "设备不支持生物识别"
-            return
+        let policy: LAPolicy
+        if context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error) {
+            policy = .deviceOwnerAuthenticationWithBiometrics
+            useBiometrics = true
+        } else {
+            // 生物识别不可用（模拟器未注册、设备不支持等），降级为设备密码
+            policy = .deviceOwnerAuthentication
+            useBiometrics = false
         }
 
         context.evaluatePolicy(
-            .deviceOwnerAuthenticationWithBiometrics,
+            policy,
             localizedReason: "验证您的身份以访问记账软件"
         ) { success, authError in
             DispatchQueue.main.async {
