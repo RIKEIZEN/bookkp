@@ -1,2 +1,7 @@
 .claude/
 .DS_Store
+
+# Xcode 用户私有数据
+*.xcuserstate
+xcuserdata/
+*.xcworkspace/xcuserdata/
