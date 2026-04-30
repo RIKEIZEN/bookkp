@@ -14,7 +14,7 @@ struct BillFormView: View {
             VStack(spacing: 0) {
                 Form {
                     Section("金额（元）") {
-                        TextField("请输入金额", text: $amountText)
+                        TextField("请输入整数金额", text: $amountText)
                             .keyboardType(.numberPad)
                     }
 
@@ -24,26 +24,22 @@ struct BillFormView: View {
                             selection: $date,
                             displayedComponents: [.date]
                         )
-                        .datePickerStyle(.graphical)
+                        .datePickerStyle(.compact)
                         .environment(\.locale, Locale(identifier: "zh_CN"))
                     }
 
                     Section("分类") {
-                        Picker("分类", selection: $category) {
+                        Picker("选择分类", selection: $category) {
                             ForEach(Bill.Category.allCases, id: \.self) { cat in
                                 Text(cat.rawValue).tag(cat)
                             }
                         }
-                        .pickerStyle(.wheel)
-                        .frame(height: 120)
+                        .pickerStyle(.menu)
                     }
                 }
 
-                // 底部按钮
                 HStack(spacing: 16) {
-                    Button {
-                        showCancelAlert = true
-                    } label: {
+                    Button { showCancelAlert = true } label: {
                         Text("返回")
                             .frame(maxWidth: .infinity)
                             .padding()
@@ -51,10 +47,7 @@ struct BillFormView: View {
                             .foregroundColor(.primary)
                             .cornerRadius(12)
                     }
-
-                    Button {
-                        showConfirmSheet = true
-                    } label: {
+                    Button { showConfirmSheet = true } label: {
                         Text("提交")
                             .frame(maxWidth: .infinity)
                             .padding()
@@ -94,8 +87,11 @@ struct BillFormView: View {
     }
 
     private func saveBill() {
-        let amount = Int(amountText) ?? 0
-        DatabaseManager.shared.insertBill(amount: amount, date: date, category: category.rawValue)
+        DatabaseManager.shared.insertBill(
+            amount: Int(amountText) ?? 0,
+            date: date,
+            category: category.rawValue
+        )
         showConfirmSheet = false
         dismiss()
     }
@@ -119,10 +115,8 @@ struct BillConfirmView: View {
         NavigationStack {
             VStack(spacing: 0) {
                 Spacer().frame(height: 32)
-
                 Text("确认账单信息")
                     .font(.title2).fontWeight(.bold)
-
                 Spacer().frame(height: 32)
 
                 VStack(spacing: 0) {
