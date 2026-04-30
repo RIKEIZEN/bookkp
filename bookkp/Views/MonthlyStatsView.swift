@@ -74,6 +74,13 @@ struct MonthlyStatsView: View {
                             )
                             .foregroundStyle(chartColors[index % chartColors.count])
                             .cornerRadius(4)
+                            .annotation(position: .overlay) {
+                                if stat.percentage >= 5 {
+                                    Text(String(format: "%.0f", stat.percentage))
+                                        .font(.caption2).fontWeight(.bold)
+                                        .foregroundColor(.white)
+                                }
+                            }
                         }
                         .frame(height: 240)
                         .padding(.horizontal, 32)
