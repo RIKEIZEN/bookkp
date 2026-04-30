@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		071E46D6E9DE455295CD9C14CA3A5869 /* CategoryListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D97EB7E6E7E4EF8A9184169D182A745 /* CategoryListView.swift */; };
+		2DA1571867E447F4AFBD67CF4983227F /* StatisticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8C9181180944B4A82F48AD30DCD0394 /* StatisticsView.swift */; };
+		C7111E83046A483B8017CF144582DF7E /* MonthlyStatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95BE1E1B6E49449CA485336C68A1B36A /* MonthlyStatsView.swift */; };
 		0F5621F0F6EE4F84A4B369C3F28C07D0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F33DAD70BD444494A11679059814D826 /* Assets.xcassets */; };
 		26425384569B4EC786D469DB345526BA /* AuthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8471CF04F4004978B8ED5CB42C5BB44A /* AuthView.swift */; };
 		2B3AFF5A782048449198BA3BFBC93D57 /* BillEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 746DB110AA254603AE5A2E23C78499D2 /* BillEditView.swift */; };
@@ -28,6 +30,8 @@
 		28FF2AC3DAB14644AF976F42C5416E8B /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		34766452319E4DA78CE60445D06EF1F2 /* bookkp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = bookkp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3D97EB7E6E7E4EF8A9184169D182A745 /* CategoryListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryListView.swift; sourceTree = "<group>"; };
+		B8C9181180944B4A82F48AD30DCD0394 /* StatisticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsView.swift; sourceTree = "<group>"; };
+		95BE1E1B6E49449CA485336C68A1B36A /* MonthlyStatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthlyStatsView.swift; sourceTree = "<group>"; };
 		746DB110AA254603AE5A2E23C78499D2 /* BillEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillEditView.swift; sourceTree = "<group>"; };
 		8471CF04F4004978B8ED5CB42C5BB44A /* AuthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthView.swift; sourceTree = "<group>"; };
 		925E33E10287445ABA17A2EE7AAB784C /* BookKPApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookKPApp.swift; sourceTree = "<group>"; };
@@ -86,6 +90,8 @@
 				746DB110AA254603AE5A2E23C78499D2 /* BillEditView.swift */,
 				28FF2AC3DAB14644AF976F42C5416E8B /* SettingsView.swift */,
 				3D97EB7E6E7E4EF8A9184169D182A745 /* CategoryListView.swift */,
+				B8C9181180944B4A82F48AD30DCD0394 /* StatisticsView.swift */,
+				95BE1E1B6E49449CA485336C68A1B36A /* MonthlyStatsView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -176,6 +182,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2DA1571867E447F4AFBD67CF4983227F /* StatisticsView.swift in Sources */,
+				C7111E83046A483B8017CF144582DF7E /* MonthlyStatsView.swift in Sources */,
 				5F8553E648294049926AE150CEBB3218 /* BookKPApp.swift in Sources */,
 				26425384569B4EC786D469DB345526BA /* AuthView.swift in Sources */,
 				75EEB8FC8ADD4DF6B6F82ED3C7531EF8 /* MainView.swift in Sources */,
