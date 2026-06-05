@@ -1,1 +1,1 @@
-# 这个是一个iOS平台的记账软件
+# A personal expense tracker app for iOS
